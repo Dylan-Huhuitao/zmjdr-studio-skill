@@ -36,4 +36,4 @@ python scripts/koubo.py verify --plan plan.json
 
 ## 安装
 
-将本目录放到 `~/.claude/skills/zhumeng-jiaodaren-koubo/`（Windows：`C:\Users\<用户名>\.claude\skills\zhumeng-jiaodaren-koubo\`）。
+将本目录放到 `~/.claude/skills/zmjdr-studio-skill/`（Windows：`C:\Users\<用户名>\.claude\skills\zmjdr-studio-skill\`）。

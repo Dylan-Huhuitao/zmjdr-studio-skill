@@ -1,5 +1,5 @@
 ---
-name: zhumeng-jiaodaren-koubo
+name: zmjdr-studio-skill
 description: 将《逐梦交大人》系列视频的剪映原始口播文本，结合采访提纲、人物简介、公众号文章等素材，整理为“{姓名}口播文本(正式稿).docx”和“{姓名}原始口播对照稿(剪辑稿).docx”。当用户提供剪映导出的原始口播、要求改剪辑稿/正式稿/删词对照稿/口播文本时使用。
 ---
 
@@ -44,7 +44,7 @@ description: 将《逐梦交大人》系列视频的剪映原始口播文本，�
 2. 运行解析脚本，清洗剪映时间码、去空白、统计字数并切句：
 
 ```bash
-python "C:\Users\hu\.claude\skills\zhumeng-jiaodaren-koubo\scripts\koubo.py" parse --raw "<原始口播.txt>" --out "<工作目录>/parsed.json"
+python "C:\Users\hu\.claude\skills\zmjdr-studio-skill\scripts\koubo.py" parse --raw "<原始口播.txt>" --out "<工作目录>/parsed.json"
 ```
 
 3. 回复用户：已读到的材料清单、原始口播统计、提醒默认 5 分钟设置。询问是否有必须突出/必须保留/必须删掉的内容（没有就继续）。
@@ -78,7 +78,7 @@ python "C:\Users\hu\.claude\skills\zhumeng-jiaodaren-koubo\scripts\koubo.py" par
 2. 运行：
 
 ```bash
-python "C:\Users\hu\.claude\skills\zhumeng-jiaodaren-koubo\scripts\koubo.py" build --plan "<工作目录>/plan.json"
+python "C:\Users\hu\.claude\skills\zmjdr-studio-skill\scripts\koubo.py" build --plan "<工作目录>/plan.json"
 ```
 
 3. 脚本输出正式稿与对照稿路径；如果文件被 Word 占用会自动改存 `_新`，在回复中告知用户即可，不要关闭/杀死 Word 进程。
@@ -86,7 +86,7 @@ python "C:\Users\hu\.claude\skills\zhumeng-jiaodaren-koubo\scripts\koubo.py" bui
 ### 阶段 5：自动校验与交付
 
 ```bash
-python "C:\Users\hu\.claude\skills\zhumeng-jiaodaren-koubo\scripts\koubo.py" verify --plan "<工作目录>/plan.json"
+python "C:\Users\hu\.claude\skills\zmjdr-studio-skill\scripts\koubo.py" verify --plan "<工作目录>/plan.json"
 ```
 
 - 必须全部 `PASS` 才能交付；若有 `FAIL`，修改 `plan.json` 后**重新 build + verify 两稿**，不要只改其中一个文件。
@@ -95,7 +95,7 @@ python "C:\Users\hu\.claude\skills\zhumeng-jiaodaren-koubo\scripts\koubo.py" ver
 
 ## 脚本与参考资料
 
-- 脚本：`C:\Users\hu\.claude\skills\zhumeng-jiaodaren-koubo\scripts\koubo.py`
+- 脚本：`C:\Users\hu\.claude\skills\zmjdr-studio-skill\scripts\koubo.py`
   - `parse`：清洗原始口播、切句、统计候选句
   - `build`：按 plan 生成正式稿和对照稿
   - `verify`：检查标题、删减顺序、导语位置、字数时长、两稿一致性等
